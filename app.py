@@ -295,8 +295,8 @@ def load_user(user_id):
 
 # Encryption and protobuf functions (keep existing)
 def encrypt_message(plaintext):
-    key = b'Yg&tc%DEuh6%Zc^8'
-    iv = b'6oyZDr22E3ychjM%' 
+    key = bytes.fromhex('343E213F444D462A34552B3A54242E34')
+    iv = bytes.fromhex('747275312A654E217449432E627D6A7E')
     cipher = AES.new(key, AES.MODE_CBC, iv)
     padded_message = pad(plaintext, AES.block_size)
     encrypted_message = cipher.encrypt(padded_message)
@@ -384,7 +384,7 @@ def make_request(encrypt, server_name, token):
         'Content-Type': "application/x-www-form-urlencoded",
         'X-Unity-Version': "2018.4.11f1",
         'X-GA': "v1 1",
-        'ReleaseVersion': "OB53"
+        'ReleaseVersion': "OB56"
     }
     
     for retry in range(3):
@@ -396,6 +396,7 @@ def make_request(encrypt, server_name, token):
                 continue
             if response.status_code == 200 and len(response.content) > 0:
                 hex_data = response.content.hex()
+                print(hex_data)  # Debugging: print the hex data
                 binary = bytes.fromhex(hex_data)
                 decode = decode_protobuf(binary)
                 if decode is not None:
